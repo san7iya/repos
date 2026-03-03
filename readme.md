@@ -170,9 +170,3 @@ Contributions are welcome.
 5. Test flows against both authenticated and unauthenticated GitHub API usage.
 
 Use pull requests with clear rationale, screenshots for popup UX changes, and reproduction steps for bug fixes.
-
-## License
-
-No license file is currently present in this repository.
-
-> Add a `LICENSE` file before first public release (for example MIT, Apache-2.0, or another project-appropriate license).
