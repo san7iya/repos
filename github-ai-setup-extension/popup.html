@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Setup Guide</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 12px;
+        width: 420px;
+      }
+
+      h1 {
+        font-size: 16px;
+        margin: 0 0 8px;
+      }
+
+      h2 {
+        font-size: 14px;
+        margin: 14px 0 6px;
+      }
+
+      button {
+        margin-top: 8px;
+        width: 100%;
+        padding: 8px;
+        cursor: pointer;
+      }
+
+      pre {
+        white-space: pre-wrap;
+        max-height: 130px;
+        overflow: auto;
+        background: #f5f5f5;
+        padding: 8px;
+        border-radius: 6px;
+      }
+
+      textarea {
+        width: 100%;
+        min-height: 120px;
+        box-sizing: border-box;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        font-family: Consolas, Monaco, monospace;
+        font-size: 12px;
+      }
+
+      input,
+      select {
+        width: 100%;
+        box-sizing: border-box;
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        margin-top: 6px;
+      }
+
+      .row {
+        display: flex;
+        gap: 8px;
+      }
+
+      .row button {
+        flex: 1;
+      }
+
+      .small {
+        font-size: 12px;
+        color: #444;
+      }
+
+      ol {
+        margin: 6px 0;
+        padding-left: 20px;
+      }
+
+      code {
+        background: #f3f3f3;
+        padding: 1px 4px;
+        border-radius: 4px;
+      }
+
+      details {
+        margin-top: 12px;
+      }
+
+      summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      .mono {
+        font-family: Consolas, Monaco, monospace;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>GitHub AI Setup Guide</h1>
+    <div id="status">Open a GitHub repository tab.</div>
+
+    <button id="analyzeBtn">Analyze Repo + Build Prompt</button>
+    <pre id="analysisOutput" class="small"></pre>
+
+    <h2>Easy Mode</h2>
+    <div id="platformInfo" class="small">Detecting your OS...</div>
+    <input id="githubTokenInput" type="password" placeholder="GitHub token (optional, increases API limit)" />
+    <div class="small">Use a fine-grained token with read-only access to public repositories.</div>
+    <div class="row">
+      <button id="saveGithubTokenBtn">Save GitHub Token</button>
+    </div>
+    <pre id="easySummary" class="small">Analyze a repository to generate beginner steps.</pre>
+    <ol id="easySteps" class="small">
+      <li>Click Analyze Repo + Build Prompt.</li>
+      <li>Review generated setup.sh.</li>
+      <li>Copy or download setup.sh and run it.</li>
+    </ol>
+
+    <h2>Pre-check</h2>
+    <button id="precheckBtn">Show Pre-check Commands</button>
+    <textarea id="precheckOutput" class="mono" placeholder="Commands to verify your system will appear here..."></textarea>
+    <div class="row">
+      <button id="copyPrecheckBtn">Copy Pre-check</button>
+    </div>
+
+    <h2>Run Command</h2>
+    <textarea id="runCommandOutput" class="mono" placeholder="Run command will appear here..."></textarea>
+    <div class="row">
+      <button id="copyRunCmdBtn">Copy Run Command</button>
+      <button id="downloadScriptBtn">Download setup.sh</button>
+    </div>
+
+    <h2>Troubleshooting</h2>
+    <ol id="troubleshootList" class="small">
+      <li>If a command is not found, run Pre-check and install missing tools.</li>
+      <li>If permission is denied, run: <code>chmod +x setup.sh</code> (macOS/Linux).</li>
+      <li>If app fails on environment values, edit <code>.env</code> with real credentials.</li>
+    </ol>
+
+    <details>
+      <summary>Advanced Mode</summary>
+
+      <h2>LLM Settings</h2>
+      <select id="providerSelect">
+        <option value="openai">OpenAI</option>
+        <option value="anthropic">Anthropic</option>
+        <option value="groq">Groq</option>
+      </select>
+      <div class="row">
+        <button id="applyPresetBtn">Apply Preset</button>
+      </div>
+      <input id="endpointInput" placeholder="LLM endpoint (e.g. https://api.openai.com/v1/chat/completions)" />
+      <input id="modelInput" placeholder="Model (e.g. gpt-4o-mini)" />
+      <input id="apiKeyInput" type="password" placeholder="API key" />
+      <div class="small">AI generation requires an API key. The draft setup.sh works without it.</div>
+      <div class="row">
+        <button id="saveSettingsBtn">Save Settings</button>
+        <button id="generateAiBtn">Generate setup.sh with AI</button>
+      </div>
+
+      <h2>LLM Prompt</h2>
+      <textarea id="promptOutput" placeholder="Generated prompt will appear here..."></textarea>
+      <div class="row">
+        <button id="copyPromptBtn">Copy Prompt</button>
+      </div>
+
+      <h2>Generated setup.sh</h2>
+      <textarea id="scriptOutput" placeholder="setup.sh output will appear here..."></textarea>
+      <div class="row">
+        <button id="copyScriptBtn">Copy setup.sh</button>
+      </div>
+
+      <h2>LLM Raw Output</h2>
+      <textarea id="llmRawOutput" placeholder="Raw markdown response from the model..."></textarea>
+      <div class="row">
+        <button id="copyRawBtn">Copy Raw Output</button>
+      </div>
+    </details>
+
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
